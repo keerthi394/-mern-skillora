@@ -45,15 +45,18 @@ const register = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Account created successfully! Welcome to Skillora 🎉',
+      message: `Welcome to MentorLink, ${user.name.split(' ')[0]}! 🎉`,
       token,
       user: user.toSafeObject(),
     });
   } catch (error) {
-    console.error('Register error:', error);
+    console.error('Register error:', error.message);
+    if (error.code === 11000) {
+      return res.status(409).json({ success: false, message: 'An account with this email already exists.' });
+    }
     res.status(500).json({
       success: false,
-      message: 'Something went wrong. Please try again.',
+      message: 'Server error during registration. Please try again.',
     });
   }
 };
@@ -109,10 +112,10 @@ const login = async (req, res) => {
       user: user.toSafeObject(),
     });
   } catch (error) {
-    console.error('Login error:', error);
+    console.error('Login error:', error.message);
     res.status(500).json({
       success: false,
-      message: 'Something went wrong. Please try again.',
+      message: 'Server error during login. Please try again.',
     });
   }
 };

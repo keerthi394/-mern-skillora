@@ -47,15 +47,21 @@ export default function LandingPage() {
 
       {/* Stats */}
       <section style={{ background: 'white', padding: '2rem 1.5rem', borderBottom: '1px solid #e2e8f0' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '2rem', textAlign: 'center' }}>
-          {[{ n: '500+', l: 'Expert Mentors' }, { n: '2,000+', l: 'Students Helped' }, { n: '10,000+', l: 'Sessions Completed' }, { n: '4.8★', l: 'Average Rating' }].map(s => (
+        <div style={{ maxWidth: 900, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem', textAlign: 'center' }}>
+          {[
+            { icon: '🎯', l: 'Goal-based matching algorithm' },
+            { icon: '💬', l: 'Real-time chat between mentors and students' },
+            { icon: '📅', l: 'Flexible session booking system' },
+            { icon: '⭐', l: 'Community-driven mentor ratings' },
+          ].map(s => (
             <div key={s.l}>
-              <div style={{ fontSize: '2rem', fontWeight: 800, color: '#1e3a5f' }}>{s.n}</div>
-              <div style={{ color: '#64748b', fontSize: '0.9rem' }}>{s.l}</div>
+              <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>{s.icon}</div>
+              <div style={{ color: '#475569', fontSize: '0.9rem', lineHeight: 1.5 }}>{s.l}</div>
             </div>
           ))}
         </div>
       </section>
+
 
       {/* How it works */}
       <section style={{ padding: '4rem 1.5rem' }}>

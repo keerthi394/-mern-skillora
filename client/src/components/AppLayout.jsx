@@ -9,7 +9,9 @@ const StudentLinks = [
   { to: '/student/requests', label: 'My Requests', icon: '📨' },
   { to: '/student/sessions', label: 'Sessions', icon: '📅' },
   { to: '/student/messages', label: 'Messages', icon: '💬' },
+  { to: '/student/notifications', label: 'Notifications', icon: '🔔' },
   { to: '/student/profile', label: 'Profile', icon: '👤' },
+  { to: '/student/settings', label: 'Settings', icon: '⚙️' },
 ];
 
 const MentorLinks = [
@@ -17,7 +19,9 @@ const MentorLinks = [
   { to: '/mentor/requests', label: 'Requests', icon: '📨' },
   { to: '/mentor/sessions', label: 'Sessions', icon: '📅' },
   { to: '/mentor/messages', label: 'Messages', icon: '💬' },
+  { to: '/mentor/notifications', label: 'Notifications', icon: '🔔' },
   { to: '/mentor/profile', label: 'Profile', icon: '👤' },
+  { to: '/mentor/settings', label: 'Settings', icon: '⚙️' },
 ];
 
 function NotificationDropdown({ onClose }) {
