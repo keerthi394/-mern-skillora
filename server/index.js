@@ -132,15 +132,32 @@ app.use((err, req, res, next) => {
 });
 
 // ─── Connect & Start ──────────────────────────────────────────────────────────
-mongoose
-  .connect(process.env.MONGODB_URI, { dbName: 'mentorlink' })
-  .then(() => {
-    console.log('✅ MongoDB Atlas connected');
-    server.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 MentorLink server running on port ${PORT}`);
+
+// Start HTTP server immediately so the API is always reachable
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 MentorLink server running on port ${PORT}`);
+});
+
+// MongoDB connection with automatic retry
+const MONGO_OPTS = { dbName: 'mentorlink', serverSelectionTimeoutMS: 8000 };
+
+function connectWithRetry() {
+  console.log('⏳ Connecting to MongoDB Atlas...');
+  mongoose
+    .connect(process.env.MONGODB_URI, MONGO_OPTS)
+    .then(() => {
+      console.log('✅ MongoDB Atlas connected');
+    })
+    .catch((err) => {
+      console.error(`❌ MongoDB connection failed: ${err.message}`);
+      console.log('🔄 Retrying MongoDB connection in 5 seconds...');
+      setTimeout(connectWithRetry, 5000);
     });
-  })
-  .catch((err) => {
-    console.error('❌ MongoDB connection failed:', err.message);
-    process.exit(1);
-  });
+}
+
+connectWithRetry();
+
+mongoose.connection.on('disconnected', () => {
+  console.warn('⚠️  MongoDB disconnected – attempting reconnect...');
+  setTimeout(connectWithRetry, 5000);
+});

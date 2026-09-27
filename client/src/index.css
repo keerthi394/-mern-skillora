@@ -1,21 +1,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-
+/* MentorLink Design Tokens — obsidian / ivory / acid-lime */
 :root {
   --font-sans: 'Inter', system-ui, sans-serif;
-  --primary: #1e3a5f;
-  --primary-light: #2a5298;
-  --accent: #2ec4a1;
-  --accent-dark: #20a080;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --text: #1a202c;
-  --text-muted: #64748b;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --success: #10b981;
+
+  /* Brand */
+  --lime:          #D7FF4F;
+  --lime-hover:    #e5ff73;
+  --mint:          #9FFFE0;
+
+  /* Dark surfaces */
+  --obsidian:      #070807;
+  --surface-1:     #0D100E;
+  --surface-2:     #111412;
+  --ivory:         #F1F0E8;
+  --muted:         rgba(241,240,232,0.45);
+
+  /* Dashboard (kept for inner pages) */
+  --primary:       #0D100E;
+  --primary-light: #111412;
+  --accent:        #D7FF4F;
+  --accent-dark:   #b8d932;
+  --bg:            #070807;
+  --surface:       #0D100E;
+  --border:        rgba(255,255,255,0.07);
+  --text:          #F1F0E8;
+  --text-muted:    rgba(241,240,232,0.45);
+  --danger:        #ef4444;
+  --warning:       #f59e0b;
+  --success:       #10b981;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,14 +38,15 @@ html, body, #root {
   height: 100%;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--obsidian);
+  color: var(--ivory);
 }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-track { background: #0A0C0B; }
+::-webkit-scrollbar-thumb { background: rgba(215,255,79,0.18); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(215,255,79,0.32); }
 
 /* ── Utilities ── */
 .btn-primary {
@@ -140,10 +155,10 @@ html, body, #root {
 .page-header h1 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--primary);
+  color: #1e3a5f;
 }
 .page-header p {
-  color: var(--text-muted);
+  color: #64748b;
   margin-top: 0.25rem;
 }
 
@@ -204,12 +219,23 @@ input, textarea, select {
 .main-layout {
   display: flex;
   min-height: 100vh;
+  background: #f8fafc;
 }
 .main-content {
   flex: 1;
   padding: 2rem;
   overflow-y: auto;
   max-width: 100%;
+  background: #f8fafc;
+}
+
+/* inner-page card — white on light bg */
+.card {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
 
 @media (max-width: 768px) {

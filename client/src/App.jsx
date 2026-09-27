@@ -50,8 +50,8 @@ export default function App() {
     <Routes>
       {/* ── Public ─────────────────────────────────────── */}
       <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<AuthRedirect><LoginPage /></AuthRedirect>} />
-      <Route path="/register" element={<AuthRedirect><RegisterPage /></AuthRedirect>} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
       {/* ── Student ────────────────────────────────────── */}
       <Route path="/student/dashboard" element={<ProtectedRoute role="student"><StudentDashboard /></ProtectedRoute>} />

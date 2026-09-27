@@ -19,8 +19,6 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # ─── Environment variables — NEVER commit these ───────────────────────────────
-.env
-.env.*
 !.env.example
 client/.env
 client/.env.*
@@ -30,7 +28,6 @@ server/.env.*
 !server/.env.example
 
 # ─── Editor / OS ─────────────────────────────────────────────────────────────
-.vscode/*
 !.vscode/extensions.json
 .idea/
 .DS_Store
@@ -40,3 +37,4 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+config.bat
